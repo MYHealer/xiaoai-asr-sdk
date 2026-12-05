@@ -1,6 +1,8 @@
 # XiaoAI ASR SDK (rpcproxy)
 
 [![License: personal study only](LICENSE)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](https://github.com/MYHealer/xiaoai-asr-sdk/pulls)
 
 A small, dependency-free **Python** SDK for the six Xiaomi XiaoAI ASR `rpcproxy` endpoints — fast transcription (V1/V2), result fetching, AI polishing and share-link creation. It uses the anonymous **DAA-TOKEN-V1** credential chain behind `ai.engine.miui.com/api/rpcproxy/*`: no QR login, no user credential and no miclaw membership credit is consumed.
 
@@ -19,7 +21,9 @@ This is a **Python SDK**, sibling to `xiaoai-mcp-sdk`, `xiaomi-gallery-sdk`, `xi
 - [Security](#security)
 - [Testing](#testing)
 - [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
 - [License](#license)
+- [Related projects](#related-projects)
 - [中文说明](#中文说明)
 
 ## What this is, and what it is not
@@ -155,9 +159,21 @@ python tests/test_selftest.py
 
 **Signed URLs missing from `share_link`** — this is intentional. They are redacted and are never returned.
 
+## Contributing
+
+Issues and pull requests are welcome. Keep changes scoped to the six `rpcproxy` endpoints: no user-credential login, no new `hyperos_sec_common` surface, and every result must pass through `scrub()`. Run `python tests/test_selftest.py` before opening a PR.
+
 ## License
 
 Personal study & research only, no commercial use. See [LICENSE](LICENSE).
+
+## Related projects
+
+- [xiaoai-mcp-sdk](https://github.com/MYHealer/xiaoai-mcp-sdk) — read-first MCP server for the miclaw agent-api.
+- [xiaomi-notes-sdk](https://github.com/MYHealer/xiaomi-notes-sdk) — cloud notes / todos / attachments.
+- [xiaomi-gallery-sdk](https://github.com/MYHealer/xiaomi-gallery-sdk) — gallery / photo endpoints.
+- [xiaomi-recorder-sdk](https://github.com/MYHealer/xiaomi-recorder-sdk) — recorder cloud sync / KSS RC4 download.
+- [python-miio](https://github.com/rytilahti/python-miio) — Python library and CLI for Xiaomi smart appliances.
 
 ---
 
